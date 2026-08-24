@@ -1,0 +1,49 @@
+{
+  "name": "liquid-glass-web",
+  "version": "0.1.0",
+  "description": "A dependency-free liquid lens and transparent glass design framework for the web.",
+  "type": "module",
+  "license": "MIT",
+  "author": "toluwlase",
+  "homepage": "https://github.com/toluwlase/liquid-glass-web#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toluwlase/liquid-glass-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/toluwlase/liquid-glass-web/issues"
+  },
+  "keywords": [
+    "liquid-glass",
+    "glassmorphism",
+    "lens",
+    "refraction",
+    "design-system",
+    "css",
+    "ui"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "module": "./dist/liquid-glass.esm.js",
+  "browser": "./dist/liquid-glass.js",
+  "exports": {
+    ".": {
+      "import": "./dist/liquid-glass.esm.js",
+      "default": "./dist/liquid-glass.js"
+    },
+    "./styles": "./dist/liquid-glass.css"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check src/index.js && node --check scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

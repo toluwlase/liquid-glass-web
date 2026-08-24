@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Liquid Glass Web — Demo</title>
+  <link rel="stylesheet" href="../dist/liquid-glass.css">
+  <link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-orb ambient-orb-blue"></span>
+    <span class="ambient-orb ambient-orb-violet"></span>
+    <span class="ambient-orb ambient-orb-cyan"></span>
+  </div>
+
+  <header class="demo-header" data-lg-surface="panel">
+    <a class="brand" href="#top">Liquid Glass</a>
+    <nav class="demo-nav" data-lg-group aria-label="Demo sections">
+      <a href="#material" data-lg-action>Material</a>
+      <a href="#controls" data-lg-action>Controls</a>
+      <a href="#api" data-lg-action>API</a>
+      <button class="theme-button" type="button" data-lg-action aria-label="Switch to dark theme">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="material" data-lg-surface="panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Cross-browser optical UI</p>
+        <h1>Glass that behaves like a lens.</h1>
+        <p class="lede">Transparent surfaces keep the moving scene behind them. Controls magnify their own content, and a shared lens pours from one action into the next.</p>
+        <div class="hero-actions" data-lg-group>
+          <a class="primary-action" href="https://github.com/toluwlase/liquid-glass-web" data-lg-action>View on GitHub</a>
+          <a href="#api" data-lg-action>Read the API</a>
+        </div>
+      </div>
+      <div class="lens-study" aria-label="Optical material study">
+        <span class="study-ring study-ring-one"></span>
+        <span class="study-ring study-ring-two"></span>
+        <span class="study-core" data-lg-surface="badge">1.09×</span>
+      </div>
+    </section>
+
+    <dl class="stats" data-lg-surface="panel" data-lg-shimmer aria-label="Framework characteristics">
+      <div><dt>Runtime dependencies</dt><dd>0</dd></div>
+      <div><dt>Idle JS animation</dt><dd>None</dd></div>
+      <div><dt>Material modes</dt><dd>4</dd></div>
+      <div><dt>Edge system</dt><dd>Single</dd></div>
+    </dl>
+
+    <section class="demo-grid" id="controls">
+      <article class="showcase-card" data-lg-surface="panel">
+        <p class="eyebrow">Shared lens</p>
+        <h2>One lens, many destinations.</h2>
+        <p>Move across the controls. The material changes width and content without bouncing around the interface.</p>
+        <div class="segmented" data-lg-group>
+          <button type="button" data-lg-action>Latest</button>
+          <button type="button" data-lg-action>Popular</button>
+          <button type="button" data-lg-action>Saved</button>
+        </div>
+      </article>
+
+      <article class="showcase-card" data-lg-surface="panel">
+        <p class="eyebrow">Local lens</p>
+        <h2>Every action can magnify.</h2>
+        <p>A standalone control gets its own clipped optical copy. No experimental browser switch is required.</p>
+        <button class="subscribe-button" type="button" data-lg-action>
+          <span>Subscribe to updates</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </article>
+
+      <article class="showcase-card form-card" data-lg-surface="panel">
+        <p class="eyebrow">Fields</p>
+        <h2>Search remains legible.</h2>
+        <label for="demo-search">Search the archive</label>
+        <div class="search-row">
+          <input id="demo-search" data-lg-surface="field" type="search" placeholder="Title, person, place…">
+          <button type="button" data-lg-action>Search</button>
+        </div>
+      </article>
+
+      <article class="showcase-card code-card" id="api" data-lg-surface="panel">
+        <p class="eyebrow">Markup API</p>
+        <h2>Three attributes are enough.</h2>
+        <pre><code>&lt;nav data-lg-group&gt;
+  &lt;a data-lg-action&gt;Home&lt;/a&gt;
+  &lt;a data-lg-action&gt;Archive&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;section data-lg-surface="panel"&gt;
+  Truly transparent content
+&lt;/section&gt;</code></pre>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>Liquid Glass Web · MIT</span>
+    <a href="https://github.com/toluwlase/liquid-glass-web">Source and documentation</a>
+  </footer>
+
+  <script type="module">
+    import { createLiquidGlass } from "../dist/liquid-glass.esm.js";
+
+    const glass = createLiquidGlass({ magnification: 1.09 });
+    const themeButton = document.querySelector(".theme-button");
+    let theme = "auto";
+
+    themeButton.setAttribute(
+      "aria-label",
+      `Switch to ${document.documentElement.getAttribute("data-lg-resolved-theme") === "dark" ? "light" : "dark"} theme`
+    );
+
+    themeButton.addEventListener("click", () => {
+      theme = document.documentElement.getAttribute("data-lg-resolved-theme") === "dark" ? "light" : "dark";
+      glass.setTheme(theme);
+      themeButton.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
+    });
+  </script>
+</body>
+</html>

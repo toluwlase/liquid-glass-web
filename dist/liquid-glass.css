@@ -1,0 +1,444 @@
+/*! Liquid Glass Web v0.1.0 | MIT License | github.com/toluwlase/liquid-glass-web */
+@property --lg-shimmer-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --lg-magnification: 1.075;
+  --lg-lens-duration: 320ms;
+  --lg-radius-panel: 28px;
+  --lg-radius-control: 999px;
+  --lg-radius-field: 18px;
+  --lg-blur-panel: 18px;
+  --lg-blur-control: 11px;
+  --lg-saturation: 1.24;
+  --lg-fill: rgba(255, 255, 255, 0.075);
+  --lg-fill-deep: rgba(224, 240, 255, 0.035);
+  --lg-fill-hover: rgba(255, 255, 255, 0.115);
+  --lg-highlight: rgba(255, 255, 255, 0.38);
+  --lg-edge-hot: rgba(255, 255, 255, 0.66);
+  --lg-edge-cool: rgba(89, 185, 255, 0.34);
+  --lg-edge-violet: rgba(169, 119, 255, 0.22);
+  --lg-edge-warm: rgba(255, 210, 133, 0.2);
+  --lg-shadow: 0 18px 48px rgba(19, 45, 71, 0.11);
+  --lg-shadow-control: 0 10px 26px rgba(21, 48, 74, 0.1);
+  --lg-focus: rgba(49, 139, 225, 0.72);
+  --lg-text: inherit;
+  --lg-x: 50%;
+  --lg-y: 12%;
+}
+
+[data-lg-resolved-theme="dark"] {
+  --lg-fill: rgba(255, 255, 255, 0.052);
+  --lg-fill-deep: rgba(1, 8, 17, 0.105);
+  --lg-fill-hover: rgba(255, 255, 255, 0.082);
+  --lg-highlight: rgba(255, 255, 255, 0.16);
+  --lg-edge-hot: rgba(255, 255, 255, 0.34);
+  --lg-edge-cool: rgba(83, 175, 255, 0.32);
+  --lg-edge-violet: rgba(157, 119, 255, 0.22);
+  --lg-edge-warm: rgba(255, 194, 111, 0.15);
+  --lg-shadow: 0 22px 56px rgba(0, 0, 0, 0.24);
+  --lg-shadow-control: 0 12px 30px rgba(0, 0, 0, 0.2);
+  --lg-focus: rgba(111, 192, 255, 0.82);
+}
+
+.lg-root,
+.lg-root *,
+.lg-root *::before,
+.lg-root *::after {
+  box-sizing: border-box;
+}
+
+.lg-surface {
+  --lg-radius: var(--lg-radius-panel);
+  --lg-surface-blur: var(--lg-blur-panel);
+  position: relative;
+  isolation: isolate;
+  color: var(--lg-text);
+  border: 1px solid transparent;
+  border-radius: var(--lg-radius);
+  background:
+    radial-gradient(150px 110px at var(--lg-x) var(--lg-y), var(--lg-highlight), transparent 72%) padding-box,
+    linear-gradient(155deg, var(--lg-fill), var(--lg-fill-deep)) padding-box,
+    linear-gradient(
+      138deg,
+      var(--lg-edge-hot) 0%,
+      rgba(255, 255, 255, 0.06) 27%,
+      var(--lg-edge-cool) 58%,
+      var(--lg-edge-violet) 78%,
+      var(--lg-edge-warm) 100%
+    ) border-box;
+  -webkit-backdrop-filter: blur(var(--lg-surface-blur)) saturate(var(--lg-saturation)) brightness(1.025);
+  backdrop-filter: blur(var(--lg-surface-blur)) saturate(var(--lg-saturation)) brightness(1.025);
+  box-shadow: var(--lg-shadow);
+  transition:
+    background-color 180ms ease,
+    box-shadow 220ms ease,
+    transform 180ms cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+
+.lg-surface::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: calc(var(--lg-radius) - 1px);
+  pointer-events: none;
+  background:
+    radial-gradient(90px 36px at var(--lg-x) 0%, rgba(255, 255, 255, 0.23), transparent 78%),
+    radial-gradient(80px 62px at var(--lg-x) var(--lg-y), rgba(115, 201, 255, 0.08), transparent 78%);
+  opacity: 0.72;
+  transition: opacity 180ms ease;
+}
+
+.lg-surface:hover::before,
+.lg-surface.lg-pointer-active::before,
+.lg-surface.lg-focused::before {
+  opacity: 1;
+}
+
+.lg-panel {
+  --lg-radius: var(--lg-radius-panel);
+  --lg-surface-blur: var(--lg-blur-panel);
+  background:
+    radial-gradient(240px 180px at var(--lg-x) var(--lg-y), rgba(255, 255, 255, 0.13), transparent 74%) padding-box,
+    linear-gradient(155deg, rgba(255, 255, 255, 0.052), rgba(189, 224, 255, 0.016)) padding-box,
+    linear-gradient(138deg, var(--lg-edge-hot), rgba(255, 255, 255, 0.045) 30%, var(--lg-edge-cool) 64%, var(--lg-edge-violet)) border-box;
+}
+
+[data-lg-resolved-theme="dark"] .lg-panel {
+  background:
+    radial-gradient(240px 180px at var(--lg-x) var(--lg-y), rgba(255, 255, 255, 0.072), transparent 74%) padding-box,
+    linear-gradient(155deg, rgba(255, 255, 255, 0.026), rgba(2, 11, 22, 0.052)) padding-box,
+    linear-gradient(138deg, var(--lg-edge-hot), rgba(255, 255, 255, 0.025) 30%, var(--lg-edge-cool) 64%, var(--lg-edge-violet)) border-box;
+}
+
+.lg-control,
+.lg-badge {
+  --lg-radius: var(--lg-radius-control);
+  --lg-surface-blur: var(--lg-blur-control);
+  box-shadow: var(--lg-shadow-control);
+}
+
+.lg-control {
+  min-height: 42px;
+  padding: 0.68em 1.05em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  border-radius: var(--lg-radius);
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lg-badge {
+  min-height: 30px;
+  padding: 0.45em 0.78em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.lg-field {
+  --lg-radius: var(--lg-radius-field);
+  --lg-surface-blur: 13px;
+  min-height: 46px;
+  outline: none;
+}
+
+.lg-control:hover,
+.lg-control.lg-focused,
+.lg-field:focus,
+.lg-field:focus-within {
+  box-shadow: 0 13px 32px rgba(20, 53, 82, 0.14);
+}
+
+.lg-control:focus-visible,
+.lg-action:focus-visible,
+.lg-field:focus-visible,
+.lg-field:focus-within {
+  outline: 2px solid var(--lg-focus);
+  outline-offset: 3px;
+}
+
+.lg-action {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+.lg-action.lg-pressed {
+  transform: scale(0.985);
+}
+
+.lg-group > .lg-action {
+  border-color: transparent;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.lg-group > .lg-action::before {
+  opacity: 0.12;
+}
+
+.lg-action.lg-lens-active,
+.lg-action.lg-lens-source-active {
+  color: transparent !important;
+}
+
+.lg-action.lg-lens-active > :not(.lg-generated-lens),
+.lg-action.lg-lens-source-active > :not(.lg-generated-lens) {
+  opacity: 0;
+}
+
+.lg-local-lens,
+.lg-shared-lens {
+  --lg-lens-radius: inherit;
+  position: absolute;
+  z-index: 4;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--lg-lens-radius);
+  pointer-events: none;
+  color: inherit;
+  background:
+    radial-gradient(85px 50px at var(--lg-x) var(--lg-y), rgba(255, 255, 255, 0.34), transparent 70%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.095), rgba(155, 210, 255, 0.025));
+  -webkit-backdrop-filter: blur(1.15px) saturate(1.36) contrast(1.035) brightness(1.045);
+  backdrop-filter: blur(1.15px) saturate(1.36) contrast(1.035) brightness(1.045);
+  box-shadow:
+    0 11px 26px rgba(27, 62, 92, 0.12),
+    0 0 18px rgba(100, 183, 255, 0.075);
+  will-change: transform, width, height, opacity;
+}
+
+.lg-local-lens::after,
+.lg-shared-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  background: linear-gradient(138deg, rgba(255, 255, 255, 0.76), rgba(92, 190, 255, 0.28) 52%, rgba(167, 120, 255, 0.18) 78%, rgba(255, 203, 123, 0.22)) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+[data-lg-resolved-theme="dark"] .lg-local-lens,
+[data-lg-resolved-theme="dark"] .lg-shared-lens {
+  background:
+    radial-gradient(85px 50px at var(--lg-x) var(--lg-y), rgba(255, 255, 255, 0.14), transparent 70%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.052), rgba(0, 8, 18, 0.048));
+  box-shadow:
+    0 13px 30px rgba(0, 0, 0, 0.22),
+    0 0 18px rgba(73, 171, 255, 0.085);
+}
+
+.lg-local-lens {
+  inset: 0;
+  opacity: 0;
+  transform: translateZ(0) scale(0.985);
+  transition:
+    opacity 135ms ease,
+    transform 190ms cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+
+.lg-action.lg-lens-active > .lg-local-lens,
+.lg-action:hover > .lg-local-lens,
+.lg-action.lg-focused > .lg-local-lens {
+  opacity: 1;
+  transform: translateZ(0) scale(1);
+}
+
+.lg-local-lens-copy,
+.lg-shared-lens-copy {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0.98;
+}
+
+.lg-local-lens-copy > *,
+.lg-shared-lens-copy > * {
+  flex: 0 0 auto;
+  pointer-events: none !important;
+  transform: scale(var(--lg-magnification));
+  transform-origin: 50% 50%;
+}
+
+.lg-group {
+  position: relative;
+  isolation: isolate;
+}
+
+.lg-shared-lens {
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform var(--lg-lens-duration) cubic-bezier(0.18, 0.86, 0.22, 1),
+    width var(--lg-lens-duration) cubic-bezier(0.18, 0.86, 0.22, 1),
+    height var(--lg-lens-duration) cubic-bezier(0.18, 0.86, 0.22, 1),
+    border-radius var(--lg-lens-duration) cubic-bezier(0.18, 0.86, 0.22, 1),
+    opacity 125ms ease;
+}
+
+.lg-shared-lens.lg-lens-visible {
+  opacity: 1;
+}
+
+.lg-shared-lens.lg-lens-snap {
+  transition: opacity 100ms ease;
+}
+
+.lg-shared-lens.lg-pressed,
+.lg-action.lg-pressed > .lg-local-lens {
+  filter: brightness(0.97);
+}
+
+.lg-shimmer::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--lg-shimmer-angle),
+    transparent 0deg,
+    transparent 225deg,
+    rgba(83, 190, 255, 0.08) 252deg,
+    rgba(255, 255, 255, 0.74) 278deg,
+    rgba(183, 118, 255, 0.38) 294deg,
+    rgba(255, 202, 109, 0.22) 312deg,
+    transparent 338deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: lg-edge-orbit 7.5s linear infinite;
+  opacity: 0.78;
+}
+
+@keyframes lg-edge-orbit {
+  to { --lg-shimmer-angle: 360deg; }
+}
+
+.lg-offscreen::after,
+.lg-paused .lg-shimmer::after {
+  animation-play-state: paused;
+}
+
+.lg-scroll-active .lg-local-lens,
+.lg-scroll-active .lg-shared-lens {
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+.lg-scroll-active .lg-surface {
+  transition: none !important;
+}
+
+.lg-reduce-motion .lg-surface,
+.lg-reduce-motion .lg-local-lens,
+.lg-reduce-motion .lg-shared-lens {
+  transition-duration: 1ms !important;
+}
+
+.lg-reduce-motion .lg-shimmer::after {
+  animation: none;
+  --lg-shimmer-angle: 285deg;
+}
+
+.lg-reduce-transparency .lg-surface {
+  --lg-fill: rgba(235, 245, 252, 0.2);
+  --lg-fill-deep: rgba(218, 235, 247, 0.14);
+  -webkit-backdrop-filter: blur(24px) saturate(1.08);
+  backdrop-filter: blur(24px) saturate(1.08);
+}
+
+[data-lg-resolved-theme="dark"].lg-reduce-transparency .lg-surface,
+[data-lg-resolved-theme="dark"] .lg-reduce-transparency .lg-surface {
+  --lg-fill: rgba(18, 28, 40, 0.3);
+  --lg-fill-deep: rgba(7, 15, 26, 0.24);
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .lg-surface {
+    background:
+      radial-gradient(150px 110px at var(--lg-x) var(--lg-y), rgba(255, 255, 255, 0.22), transparent 72%) padding-box,
+      linear-gradient(155deg, rgba(242, 249, 255, 0.18), rgba(218, 237, 250, 0.1)) padding-box,
+      linear-gradient(138deg, var(--lg-edge-hot), rgba(255, 255, 255, 0.06) 30%, var(--lg-edge-cool), var(--lg-edge-violet)) border-box;
+  }
+
+  [data-lg-resolved-theme="dark"] .lg-surface {
+    background:
+      radial-gradient(150px 110px at var(--lg-x) var(--lg-y), rgba(255, 255, 255, 0.08), transparent 72%) padding-box,
+      linear-gradient(155deg, rgba(23, 37, 52, 0.2), rgba(7, 15, 26, 0.14)) padding-box,
+      linear-gradient(138deg, var(--lg-edge-hot), rgba(255, 255, 255, 0.03) 30%, var(--lg-edge-cool), var(--lg-edge-violet)) border-box;
+  }
+}
+
+@media (hover: none) {
+  .lg-local-lens {
+    display: none;
+  }
+
+  .lg-action:active {
+    transform: scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-surface,
+  .lg-local-lens,
+  .lg-shared-lens {
+    transition-duration: 1ms !important;
+  }
+
+  .lg-shimmer::after {
+    animation: none;
+    --lg-shimmer-angle: 285deg;
+  }
+}
+
+@media (forced-colors: active) {
+  .lg-surface,
+  .lg-local-lens,
+  .lg-shared-lens {
+    color: CanvasText;
+    background: Canvas;
+    border: 1px solid CanvasText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .lg-shimmer::after,
+  .lg-surface::before,
+  .lg-local-lens::after,
+  .lg-shared-lens::after {
+    display: none;
+  }
+}
